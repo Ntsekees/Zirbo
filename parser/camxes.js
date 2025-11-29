@@ -7148,7 +7148,7 @@ var camxes = (function() {
     }
 
     function peg$parseLAI_phrase() {
-      var s0, s1, s2, s3, s4, s5, s6, s7, s8, s9;
+      var s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10;
 
       var key    = peg$currPos * 832 + 58,
           cached = peg$cache[key];
@@ -7173,42 +7173,57 @@ var camxes = (function() {
           if (s4 !== peg$FAILED) {
             s5 = peg$parsei();
             if (s5 !== peg$FAILED) {
-              s6 = peg$parsespaces();
-              if (s6 === peg$FAILED) {
-                s6 = peg$c2;
+              s6 = peg$currPos;
+              peg$silentFails++;
+              s7 = peg$parsevowel();
+              peg$silentFails--;
+              if (s7 === peg$FAILED) {
+                s6 = peg$c3;
+              } else {
+                peg$currPos = s6;
+                s6 = peg$c0;
               }
               if (s6 !== peg$FAILED) {
-                s7 = peg$parsezifcmevla_phrase();
+                s7 = peg$parsespaces();
                 if (s7 === peg$FAILED) {
-                  s7 = peg$currPos;
-                  s8 = peg$parsevowel_final_opaque_name();
-                  if (s8 !== peg$FAILED) {
-                    s9 = peg$parsespaces();
-                    if (s9 === peg$FAILED) {
-                      s9 = peg$c2;
-                    }
-                    if (s9 !== peg$FAILED) {
-                      s8 = [s8, s9];
-                      s7 = s8;
-                    } else {
-                      peg$currPos = s7;
-                      s7 = peg$c0;
-                    }
-                  } else {
-                    peg$currPos = s7;
-                    s7 = peg$c0;
-                  }
+                  s7 = peg$c2;
                 }
                 if (s7 !== peg$FAILED) {
-                  s8 = [];
-                  s9 = peg$parsefree();
-                  while (s9 !== peg$FAILED) {
-                    s8.push(s9);
-                    s9 = peg$parsefree();
+                  s8 = peg$parsezifcmevla_phrase();
+                  if (s8 === peg$FAILED) {
+                    s8 = peg$currPos;
+                    s9 = peg$parsevowel_final_opaque_name();
+                    if (s9 !== peg$FAILED) {
+                      s10 = peg$parsespaces();
+                      if (s10 === peg$FAILED) {
+                        s10 = peg$c2;
+                      }
+                      if (s10 !== peg$FAILED) {
+                        s9 = [s9, s10];
+                        s8 = s9;
+                      } else {
+                        peg$currPos = s8;
+                        s8 = peg$c0;
+                      }
+                    } else {
+                      peg$currPos = s8;
+                      s8 = peg$c0;
+                    }
                   }
                   if (s8 !== peg$FAILED) {
-                    s2 = [s2, s3, s4, s5, s6, s7, s8];
-                    s1 = s2;
+                    s9 = [];
+                    s10 = peg$parsefree();
+                    while (s10 !== peg$FAILED) {
+                      s9.push(s10);
+                      s10 = peg$parsefree();
+                    }
+                    if (s9 !== peg$FAILED) {
+                      s2 = [s2, s3, s4, s5, s6, s7, s8, s9];
+                      s1 = s2;
+                    } else {
+                      peg$currPos = s1;
+                      s1 = peg$c0;
+                    }
                   } else {
                     peg$currPos = s1;
                     s1 = peg$c0;

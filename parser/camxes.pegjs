@@ -335,7 +335,7 @@ sumti_5 = expr:(quantifier? sumti_6 relative_cores? / quantifier selbri KU_elidi
 // BETA: NAhE+SUMTI, LAhE+TERM, ZOhOI, LOhOI
 sumti_6 = expr:(ZO_core free* / ZOI_core free* / ZOhOI_core free* / LOhU_core free* / lerfu_string !MOI_core BOI_elidible free* / LU_core text LIhU_elidible free* / (LAhE_core free* / NAhE_core BO_core? free*) (relative_cores? sumti / term) LUhU_elidible free* / KOhA_core free* / LAI_phrase / (LA_core / LE_core) free* sumti_tail KU_elidible free* / li_core / LOhOI_core free* subclause KUhAU_core free*) {return _node("sumti_6", expr);}
 
-LAI_phrase = expr:(BAhE_core* l a i spaces? (zifcmevla_phrase / vowel_final_opaque_name spaces?) free*) {return _node("LAI_phrase", expr);}
+LAI_phrase = expr:(BAhE_core* l a i !vowel spaces? (zifcmevla_phrase / vowel_final_opaque_name spaces?) free*) {return _node("LAI_phrase", expr);}
 
 zifcmevla_phrase = expr:((zifcmevla spaces?)+) {return _node("zifcmevla_phrase", expr);}
 
